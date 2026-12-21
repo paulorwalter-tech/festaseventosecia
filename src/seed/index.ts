@@ -2,6 +2,8 @@
 // Uso: npm run seed
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { guias } from './guias'
+import { paraLexical } from './lexical'
 
 const slug = (s: string) =>
   s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
@@ -65,6 +67,26 @@ const run = async () => {
     await payload.create({
       collection: 'ocasioes',
       data: { nome, slug: s, familia, descricao, ordem: (i + 1) * 10, semAnuncios: familia === 'despedidas' },
+    })
+    novos++
+  }
+  // Guias entram como rascunho; o Paulo publica no painel. Não sobrescreve guia já existente.
+  for (const g of guias) {
+    const ja = await payload.find({ collection: 'guias', where: { slug: { equals: g.slug } }, limit: 1 })
+    if (ja.totalDocs) continue
+    const oc = await payload.find({ collection: 'ocasioes', where: { slug: { equals: g.ocasiao } }, limit: 1 })
+    if (!oc.docs[0]) throw new Error(`Ocasião não encontrada: ${g.ocasiao}`)
+    await payload.create({
+      collection: 'guias',
+      data: {
+        titulo: g.titulo,
+        slug: g.slug,
+        ocasiao: oc.docs[0].id,
+        resumo: g.resumo,
+        conteudo: paraLexical(g.conteudo) as never,
+        checklist: g.checklist.map((item) => ({ item })),
+        publicado: false,
+      },
     })
     novos++
   }

@@ -35,6 +35,8 @@ export default function Layout({ children }: { children: ReactNode }) {
         <footer className="rodape">
           <div className="wrap">
             <p>
+              <Link href="/sobre">Sobre</Link>
+              <Link href="/contato">Contato</Link>
               <Link href="/politica-de-privacidade">Política de privacidade</Link>
               <Link href="/links-de-parceiros">Links de parceiros</Link>
               <LinkPreferenciasCookies />
