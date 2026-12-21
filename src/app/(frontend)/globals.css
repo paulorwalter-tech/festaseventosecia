@@ -36,3 +36,14 @@ h2 { margin-top: 40px; }
 footer.rodape { border-top: 1px solid var(--borda); background: var(--cartao); padding: 28px 0; font-size: 0.92rem; color: var(--suave); }
 footer.rodape a { color: var(--suave); margin-right: 18px; }
 @media print { header.topo, footer.rodape, .sharebox, .parceiros { display: none; } }
+.formulario { display: grid; gap: 14px; background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 20px; }
+.formulario label { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+.formulario input, .formulario select, .formulario textarea { font: inherit; font-weight: 400; padding: 10px 12px; border: 1px solid var(--borda); border-radius: 8px; background: #fff; }
+.formulario .linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.formulario button { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.formulario button:disabled { opacity: 0.6; }
+.erro { color: #b3261e; }
+.botao.pequeno { padding: 6px 14px; font-size: 0.9rem; margin: 6px 0; }
+.lista-links { padding-left: 0; }
+.lista-links li { list-style: none; background: var(--cartao); border: 1px solid var(--borda); border-radius: 12px; padding: 14px 16px; margin: 10px 0; word-break: break-all; }
+.revelacao { font-size: 2.4rem; font-weight: 800; color: var(--festa); margin: 0 0 16px; }

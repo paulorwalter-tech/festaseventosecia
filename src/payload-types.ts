@@ -70,6 +70,7 @@ export interface Config {
     guias: Guia;
     ocasioes: Ocasioe;
     cidades: Cidade;
+    sorteios: Sorteio;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -82,6 +83,7 @@ export interface Config {
     guias: GuiasSelect<false> | GuiasSelect<true>;
     ocasioes: OcasioesSelect<false> | OcasioesSelect<true>;
     cidades: CidadesSelect<false> | CidadesSelect<true>;
+    sorteios: SorteiosSelect<false> | SorteiosSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -247,6 +249,36 @@ export interface Cidade {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sorteios".
+ */
+export interface Sorteio {
+  id: number;
+  titulo: string;
+  tipo: 'amigo-secreto' | 'amigo-chocolate' | 'junino' | 'empresa';
+  valorMinimo?: number | null;
+  valorMaximo?: number | null;
+  dataRevelacao?: string | null;
+  regras?: string | null;
+  participantes: {
+    nome: string;
+    desejos?: string | null;
+    viu?: boolean | null;
+    id?: string | null;
+  }[];
+  pares:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -306,6 +338,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'cidades';
         value: number | Cidade;
+      } | null)
+    | ({
+        relationTo: 'sorteios';
+        value: number | Sorteio;
       } | null)
     | ({
         relationTo: 'media';
@@ -418,6 +454,29 @@ export interface CidadesSelect<T extends boolean = true> {
   uf?: T;
   capital?: T;
   onda?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "sorteios_select".
+ */
+export interface SorteiosSelect<T extends boolean = true> {
+  titulo?: T;
+  tipo?: T;
+  valorMinimo?: T;
+  valorMaximo?: T;
+  dataRevelacao?: T;
+  regras?: T;
+  participantes?:
+    | T
+    | {
+        nome?: T;
+        desejos?: T;
+        viu?: T;
+        id?: T;
+      };
+  pares?: T;
   updatedAt?: T;
   createdAt?: T;
 }

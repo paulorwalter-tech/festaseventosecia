@@ -19,6 +19,11 @@ export default async function Home() {
           Guias práticos, checklists, ideias e, em breve, os fornecedores da sua cidade. De graça, para famílias,
           amigos e empresas.
         </p>
+        <p>
+          <Link href="/sorteio" className="botao">
+            Fazer o sorteio do Amigo Secreto
+          </Link>
+        </p>
       </section>
 
       <section id="ocasioes">

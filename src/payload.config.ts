@@ -11,6 +11,7 @@ import { Media } from './collections/Media'
 import { Ocasioes } from './collections/Ocasioes'
 import { Cidades } from './collections/Cidades'
 import { Guias } from './collections/Guias'
+import { Sorteios } from './collections/Sorteios'
 import { migrations } from './migrations'
 
 const filename = fileURLToPath(import.meta.url)
@@ -50,7 +51,7 @@ export default buildConfig({
     meta: { titleSuffix: ' · HUB Festas' },
     importMap: { baseDir: path.resolve(dirname) },
   },
-  collections: [Guias, Ocasioes, Cidades, Media, Users],
+  collections: [Guias, Ocasioes, Cidades, Sorteios, Media, Users],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
