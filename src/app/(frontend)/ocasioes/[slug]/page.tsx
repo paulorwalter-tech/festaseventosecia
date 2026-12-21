@@ -34,6 +34,16 @@ export default async function Ocasiao({ params }: Props) {
       </p>
       <h1>{o.nome}</h1>
       {o.descricao ? <p className="resumo">{o.descricao}</p> : null}
+      {['amigo-secreto', 'pascoa', 'festa-junina', 'confraternizacao-de-empresa'].includes(o.slug) ? (
+        <p>
+          <Link
+            href={`/sorteio?tipo=${({ pascoa: 'amigo-chocolate', 'festa-junina': 'junino', 'confraternizacao-de-empresa': 'empresa' } as Record<string, string>)[o.slug] ?? 'amigo-secreto'}`}
+            className="botao"
+          >
+            Fazer o sorteio
+          </Link>
+        </p>
+      ) : null}
       {guias.docs.length ? (
         <div className="grade">
           {guias.docs.map((g) => (

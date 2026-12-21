@@ -23,6 +23,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             </Link>
             <nav>
               <Link href="/#ocasioes">Ocasiões</Link>
+              <Link href="/sorteio">Sorteio de Amigo Secreto</Link>
               <Link href="/guias">Guias</Link>
               <Link href="/cidades">Cidades</Link>
             </nav>
