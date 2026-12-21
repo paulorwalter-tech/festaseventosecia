@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { Consentimento, LinkPreferenciasCookies } from '@/components/Consentimento'
 import { SITE_URL } from '@/lib/payload'
 import './globals.css'
 
@@ -36,10 +37,12 @@ export default function Layout({ children }: { children: ReactNode }) {
             <p>
               <Link href="/politica-de-privacidade">Política de privacidade</Link>
               <Link href="/links-de-parceiros">Links de parceiros</Link>
+              <LinkPreferenciasCookies />
             </p>
             <p>HUB Festas, Eventos e Cia · festaseventosecia.com.br</p>
           </div>
         </footer>
+        <Consentimento adsenseClient={process.env.NEXT_PUBLIC_ADSENSE_CLIENT} />
       </body>
     </html>
   )

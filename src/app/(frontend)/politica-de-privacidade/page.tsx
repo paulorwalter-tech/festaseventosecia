@@ -15,8 +15,18 @@ export default function Privacidade() {
       </p>
       <h2>O que coletamos hoje</h2>
       <p>
-        Nesta fase o site não pede cadastro e não usa cookies de rastreamento. O provedor de hospedagem registra dados
-        técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento do site.
+        Nesta fase o site não pede cadastro. O provedor de hospedagem registra dados técnicos de acesso (como endereço IP
+        e navegador) para segurança e funcionamento do site.
+      </p>
+      <h2>Cookies</h2>
+      <p>
+        Para manter o site gratuito, exibimos anúncios do Google AdSense, que usam cookies para medir e personalizar a
+        publicidade. Esses cookies só são carregados se você clicar em &quot;Aceitar&quot; no aviso de cookies. Se
+        recusar, o site funciona normalmente, sem esses cookies. Você pode mudar a escolha a qualquer momento em
+        &quot;Preferências de cookies&quot;, no rodapé. A escolha fica guardada só no seu navegador.
+      </p>
+      <p>
+        Nunca há anúncios no sorteio de Amigo Secreto, nesta página nem na área de despedidas e homenagens.
       </p>
       <h2>Links de parceiros</h2>
       <p>
