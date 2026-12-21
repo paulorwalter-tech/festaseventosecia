@@ -1,0 +1,89 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import { LinkExterno } from '@/components/LinkExterno'
+import { ShareBox } from '@/components/ShareBox'
+import { SITE_URL, payload } from '@/lib/payload'
+
+export const revalidate = 300
+type Props = { params: Promise<{ slug: string }> }
+
+async function buscar(slug: string) {
+  const p = await payload()
+  const r = await p.find({
+    collection: 'guias',
+    where: { and: [{ slug: { equals: slug } }, { publicado: { equals: true } }] },
+    limit: 1,
+    depth: 1,
+  })
+  return r.docs[0]
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const g = await buscar((await params).slug)
+  return g ? { title: g.titulo, description: g.resumo } : {}
+}
+
+export default async function Guia({ params }: Props) {
+  const g = await buscar((await params).slug)
+  if (!g) notFound()
+  const ocasiao = typeof g.ocasiao === 'object' ? g.ocasiao : null
+  // Área de luto: sem links de parceiros (docs/REGRAS.md).
+  const mostrarParceiros = Boolean(g.linksParceiros?.length) && !ocasiao?.semAnuncios
+  return (
+    <article className="artigo">
+      <p className="migalha">
+        <Link href="/guias">Guias</Link>
+        {ocasiao ? (
+          <>
+            {' · '}
+            <Link href={`/ocasioes/${ocasiao.slug}`}>{ocasiao.nome}</Link>
+          </>
+        ) : null}
+      </p>
+      <h1>{g.titulo}</h1>
+      <p className="resumo">{g.resumo}</p>
+      <RichText data={g.conteudo} />
+      {g.checklist?.length ? (
+        <section className="checklist">
+          <h2>Checklist</h2>
+          <ul>
+            {g.checklist.map((c) => (
+              <li key={c.id}>{c.item}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {mostrarParceiros ? (
+        <section className="parceiros">
+          <h2>Onde encontrar</h2>
+          <ul>
+            {g.linksParceiros!.map((l) => (
+              <li key={l.id}>
+                <LinkExterno href={l.url} parceiro>
+                  {l.rotulo}
+                </LinkExterno>
+              </li>
+            ))}
+          </ul>
+          <p className="aviso">
+            Links de parceiros: se você comprar por eles, o HUB pode receber uma comissão, sem custo a mais para você.{' '}
+            <Link href="/links-de-parceiros">Saiba mais</Link>.
+          </p>
+        </section>
+      ) : null}
+      {g.fontes?.length ? (
+        <section>
+          <h2>Fontes</h2>
+          <ul>
+            {g.fontes.map((f) => (
+              <li key={f.id}>{f.url ? <LinkExterno href={f.url}>{f.nome}</LinkExterno> : f.nome}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      <ShareBox titulo={g.titulo} url={`${SITE_URL}/guias/${g.slug}`} />
+    </article>
+  )
+}

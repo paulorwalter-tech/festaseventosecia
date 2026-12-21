@@ -1,0 +1,38 @@
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = { title: 'Política de privacidade' }
+
+// Versão de lançamento (dez/2026). Ao entrar cadastro, sorteio, Minhas Datas ou anúncios, esta página
+// é atualizada antes, com a data da mudança (docs/REGRAS.md).
+export default function Privacidade() {
+  return (
+    <article className="artigo">
+      <h1>Política de privacidade</h1>
+      <p className="aviso">Atualizada em 20 de dezembro de 2026.</p>
+      <p>
+        O HUB Festas, Eventos e Cia segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Coletamos só o
+        necessário, para o fim informado, e você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados.
+      </p>
+      <h2>O que coletamos hoje</h2>
+      <p>
+        Nesta fase o site não pede cadastro e não usa cookies de rastreamento. O provedor de hospedagem registra dados
+        técnicos de acesso (como endereço IP e navegador) para segurança e funcionamento do site.
+      </p>
+      <h2>Links de parceiros</h2>
+      <p>
+        Alguns guias têm links de lojas e serviços parceiros. Ao clicar, você vai para o site do parceiro, que tem
+        política de privacidade própria.
+      </p>
+      <h2>O que muda quando houver cadastro</h2>
+      <p>
+        Quando o site oferecer cadastro, sorteio de Amigo Secreto, lembretes de datas ou convites, esta política será
+        atualizada antes, dizendo quais dados são pedidos e para quê. O consentimento nunca vem pré-marcado, e os
+        contatos de convidados e participantes recebem só a mensagem do convite ou do sorteio.
+      </p>
+      <h2>Contato</h2>
+      <p>
+        Pedidos sobre seus dados: <a href="mailto:contato@festaseventosecia.com.br">contato@festaseventosecia.com.br</a>.
+      </p>
+    </article>
+  )
+}
