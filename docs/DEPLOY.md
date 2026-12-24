@@ -10,8 +10,10 @@ Mesmo caminho do HUB RBM (ver as armadilhas resolvidas lá em docs/DEPLOY.md do 
    (valor aleatório longo), `NEXT_PUBLIC_SITE_URL=https://festaseventosecia.com.br`. Em Storage, criar um Blob e
    conectar ao projeto (cria `BLOB_READ_WRITE_TOKEN`). As chaves são coladas direto na Vercel, nunca na conversa.
 4. **Primeiro deploy:** as migrações rodam sozinhas (`prodMigrations`). Depois, abrir `/admin` e criar o usuário do Paulo.
-5. **Dados de base:** rodar `npm run seed` apontando para o banco de produção (ou pedir ao Claude um endpoint
-   protegido para isso).
+5. **Dados de base:** nada a fazer. A migração `20261224_120000_dados_base` carrega as cidades, as ocasiões e os
+   4 primeiros guias no primeiro deploy.
+5b. **Limpeza do sorteio (LGPD):** criar a variável `CRON_SECRET` (valor aleatório longo). A rotina diária do
+   `vercel.json` apaga os sorteios 90 dias depois da revelação; sem a variável, ela não roda.
 6. **Domínio:** em Settings → Domains, adicionar `festaseventosecia.com.br` e `www`; no Registro.br, apontar o DNS
    conforme a Vercel indicar.
 

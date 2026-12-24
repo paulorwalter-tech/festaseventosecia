@@ -1,5 +1,5 @@
-// Os 4 primeiros guias (documento "Primeiros guias", 20/12/2026). Entram como rascunho:
-// só vão ao ar quando o Paulo marcar "Publicado" no painel (docs/REGRAS.md).
+// Os 4 primeiros guias (documento "Primeiros guias", 20/12/2026), aprovados pelo Paulo em 24/12/2026.
+// Entram publicados. Guias novos entram como rascunho até a aprovação dele (docs/REGRAS.md).
 export type GuiaBase = {
   titulo: string
   slug: string
@@ -19,7 +19,7 @@ export const guias: GuiaBase[] = [
     conteudo: `
 Na Páscoa de 2027, em 28 de março, o Amigo Chocolate volta às famílias, turmas de escola e empresas. Funciona como o amigo secreto de fim de ano, com uma diferença simples: o presente é chocolate.
 ### Combine as regras antes do sorteio
-- **Valor:** o grupo define um valor mínimo e máximo. Faixas curtas evitam desconforto, por exemplo de R$ 30 a R$ 50.
+- **Valor:** defina um valor mínimo e máximo. Faixas curtas evitam desconforto, por exemplo de R$ 30 a R$ 50.
 - **Formato:** um único presente na data, ou a versão “semanal”, com um bombom por semana e o ovo no dia da revelação.
 - **Restrições:** pergunte quem tem alergia, intolerância à lactose, diabetes ou prefere chocolate amargo. Anote isso junto do nome.
 - **Data e local da revelação:** marque antes, para ninguém comprar em cima da hora.

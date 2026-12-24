@@ -33,9 +33,21 @@ export default function Privacidade() {
         Alguns guias têm links de lojas e serviços parceiros. Ao clicar, você vai para o site do parceiro, que tem
         política de privacidade própria.
       </p>
+      <h2>Sorteio de Amigo Secreto</h2>
+      <p>
+        O sorteio não pede cadastro, e-mail nem telefone. Guardamos só o que o organizador digita (nome do grupo,
+        primeiros nomes, valor, data e combinados), as listas de desejos que cada participante escreve e o resultado
+        do sorteio. Links, e-mails e números longos são retirados desses textos.
+      </p>
+      <p>
+        Os links secretos não ficam guardados: são calculados na hora. O sorteio é apagado 90 dias depois da data da
+        revelação (ou 90 dias depois de criado, quando não tem data), e o organizador pode apagar antes, na página
+        dele. Para evitar abusos, contamos por pouco tempo quantos sorteios saem de um mesmo endereço, só na memória
+        do servidor, sem gravar o endereço.
+      </p>
       <h2>O que muda quando houver cadastro</h2>
       <p>
-        Quando o site oferecer cadastro, sorteio de Amigo Secreto, lembretes de datas ou convites, esta política será
+        Quando o site oferecer cadastro, lembretes de datas ou convites, esta política será
         atualizada antes, dizendo quais dados são pedidos e para quê. O consentimento nunca vem pré-marcado, e os
         contatos de convidados e participantes recebem só a mensagem do convite ou do sorteio.
       </p>

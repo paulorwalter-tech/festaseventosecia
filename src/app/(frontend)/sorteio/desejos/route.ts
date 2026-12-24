@@ -1,8 +1,10 @@
 import { NextResponse } from 'next/server'
 import { payload } from '@/lib/payload'
-import { limparTexto, papelParticipante, tokenOk } from '@/lib/sorteio'
+import { limparTexto, papelParticipante, passouDoLimite, tokenOk } from '@/lib/sorteio'
 
 export async function POST(req: Request) {
+  if (passouDoLimite(req, 'desejos', 60, 60))
+    return NextResponse.json({ erro: 'Muitas tentativas. Tente de novo mais tarde.' }, { status: 429 })
   const body = await req.json().catch(() => ({}))
   const id = String(body.id ?? '')
   const i = Number(body.i)
