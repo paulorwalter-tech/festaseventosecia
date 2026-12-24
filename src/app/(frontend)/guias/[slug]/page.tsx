@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { LinkExterno } from '@/components/LinkExterno'
 import { ShareBox } from '@/components/ShareBox'
-import { SITE_URL, payload } from '@/lib/payload'
+import { payload } from '@/lib/payload'
+import { metaSocial } from '@/lib/social'
 
 export const revalidate = 300
 type Props = { params: Promise<{ slug: string }> }
@@ -22,7 +23,14 @@ async function buscar(slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const g = await buscar((await params).slug)
-  return g ? { title: g.titulo, description: g.resumo } : {}
+  if (!g) return {}
+  return metaSocial({
+    titulo: g.titulo,
+    descricao: g.resumo,
+    caminho: `/guias/${g.slug}`,
+    arte: `guia/${g.slug}`,
+    publicadoEm: g.dataPublicacao,
+  })
 }
 
 export default async function Guia({ params }: Props) {
@@ -93,7 +101,7 @@ export default async function Guia({ params }: Props) {
           </ul>
         </section>
       ) : null}
-      <ShareBox titulo={g.titulo} url={`${SITE_URL}/guias/${g.slug}`} sobrio={luto} />
+      <ShareBox titulo={g.titulo} caminho={`/guias/${g.slug}`} arte={`guia/${g.slug}`} sobrio={luto} />
     </article>
   )
 }

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { Consentimento, LinkPreferenciasCookies } from '@/components/Consentimento'
 import { Marca } from '@/components/Marca'
+import { ContarVisita } from '@/components/ContarVisita'
 import { SITE_URL } from '@/lib/payload'
 import './globals.css'
 
@@ -16,6 +17,13 @@ export const metadata: Metadata = {
   title: { default: 'Festas, Eventos e Cia', template: '%s · Festas, Eventos e Cia' },
   description:
     'Tudo para a sua festa ou evento, do chá revelação à missa de sétimo dia: guias, checklists, ideias e fornecedores nas capitais do Brasil.',
+  // A capa padrão é opengraph-image.png, nesta pasta. Páginas com capa própria usam metaSocial (src/lib/social.ts).
+  openGraph: {
+    type: 'website',
+    siteName: 'Festas, Eventos e Cia',
+    locale: 'pt_BR',
+  },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function Layout({ children }: { children: ReactNode }) {
@@ -53,6 +61,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <p>festaseventosecia.com.br</p>
           </div>
         </footer>
+        <ContarVisita />
         <Consentimento adsenseClient={process.env.NEXT_PUBLIC_ADSENSE_CLIENT} />
       </body>
     </html>

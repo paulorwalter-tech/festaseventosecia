@@ -8,7 +8,7 @@ export default function Privacidade() {
   return (
     <article className="artigo">
       <h1>Política de privacidade</h1>
-      <p className="aviso">Atualizada em 20 de dezembro de 2026.</p>
+      <p className="aviso">Atualizada em 24 de dezembro de 2026.</p>
       <p>
         O Festas, Eventos e Cia segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Coletamos só o
         necessário, para o fim informado, e você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados.
@@ -17,6 +17,12 @@ export default function Privacidade() {
       <p>
         Nesta fase o site não pede cadastro. O provedor de hospedagem registra dados técnicos de acesso (como endereço IP
         e navegador) para segurança e funcionamento do site.
+      </p>
+      <h2>Contagem de visitas</h2>
+      <p>
+        Contamos quantas vezes cada página foi aberta por dia e de onde veio a visita (por exemplo, Instagram ou
+        Google). É só uma soma: não usamos cookies, não gravamos o endereço IP e não identificamos ninguém. Se o seu
+        navegador pede para não ser rastreado, a visita não é contada.
       </p>
       <h2>Cookies</h2>
       <p>

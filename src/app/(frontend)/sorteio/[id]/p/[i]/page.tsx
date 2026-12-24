@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { FormDesejos } from '@/components/FormDesejos'
 import { ShareBox } from '@/components/ShareBox'
-import { SITE_URL, payload } from '@/lib/payload'
+import { payload } from '@/lib/payload'
 import { ROTULO_TIPO, apagarEm, brl, papelParticipante, tokenOk } from '@/lib/sorteio'
 
 export const dynamic = 'force-dynamic'
@@ -58,7 +58,7 @@ export default async function Participante({ params, searchParams }: Props) {
       <p>
         Sem ideia de presente? Veja o <Link href="/ocasioes/amigo-secreto">guia de Amigo Secreto</Link>.
       </p>
-      <ShareBox titulo="Faça o sorteio do seu Amigo Secreto de graça:" url={`${SITE_URL}/sorteio`} />
+      <ShareBox titulo="Faça o sorteio do seu Amigo Secreto de graça:" caminho="/sorteio" arte="pagina/sorteio" />
     </div>
   )
 }

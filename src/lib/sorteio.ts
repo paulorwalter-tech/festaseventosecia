@@ -62,11 +62,14 @@ export const apagarEm = (s: { dataRevelacao?: string | null; createdAt: string }
 
 // Freio simples contra abuso, sem guardar IP: contagem em memória por hash do endereço, que some
 // quando a função reinicia. Não é cadastro nem estatística.
-const janelas = new Map<string, { n: number; ate: number }>()
+// Uma tabela por chave: a contagem de visitas não pode esvaziar a do sorteio.
+const tabelas = new Map<string, Map<string, { n: number; ate: number }>>()
 export function passouDoLimite(req: Request, chave: string, max: number, minutos: number) {
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'local'
   const k = createHmac('sha256', segredo()).update(`${chave}:${ip}`).digest('base64url').slice(0, 16)
   const agora = Date.now()
+  const janelas = tabelas.get(chave) ?? new Map<string, { n: number; ate: number }>()
+  tabelas.set(chave, janelas)
   const j = janelas.get(k)
   if (!j || j.ate < agora) {
     if (janelas.size > 5000) janelas.clear()

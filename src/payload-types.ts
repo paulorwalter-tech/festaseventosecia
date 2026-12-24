@@ -71,6 +71,7 @@ export interface Config {
     ocasioes: Ocasioe;
     cidades: Cidade;
     sorteios: Sorteio;
+    visitas: Visita;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -84,6 +85,7 @@ export interface Config {
     ocasioes: OcasioesSelect<false> | OcasioesSelect<true>;
     cidades: CidadesSelect<false> | CidadesSelect<true>;
     sorteios: SorteiosSelect<false> | SorteiosSelect<true>;
+    visitas: VisitasSelect<false> | VisitasSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -279,6 +281,19 @@ export interface Sorteio {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visitas".
+ */
+export interface Visita {
+  id: number;
+  dia: string;
+  caminho: string;
+  origem: 'instagram' | 'facebook' | 'pinterest' | 'whatsapp' | 'compartilhar' | 'busca' | 'outro' | 'direto';
+  total: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -342,6 +357,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'sorteios';
         value: number | Sorteio;
+      } | null)
+    | ({
+        relationTo: 'visitas';
+        value: number | Visita;
       } | null)
     | ({
         relationTo: 'media';
@@ -477,6 +496,18 @@ export interface SorteiosSelect<T extends boolean = true> {
         id?: T;
       };
   pares?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "visitas_select".
+ */
+export interface VisitasSelect<T extends boolean = true> {
+  dia?: T;
+  caminho?: T;
+  origem?: T;
+  total?: T;
   updatedAt?: T;
   createdAt?: T;
 }

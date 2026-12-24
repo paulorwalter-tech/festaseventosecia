@@ -5,6 +5,7 @@ import { Suspense } from 'react'
 import { CartaoGuia } from '@/components/CartaoGuia'
 import { CidadeEscolhida } from '@/components/CidadeEscolhida'
 import { FAMILIA_ROTULO, payload } from '@/lib/payload'
+import { metaSocial } from '@/lib/social'
 
 export const revalidate = 300
 type Props = { params: Promise<{ slug: string }> }
@@ -17,7 +18,13 @@ async function buscar(slug: string) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const o = await buscar((await params).slug)
-  return o ? { title: o.nome, description: o.descricao || undefined } : {}
+  if (!o) return {}
+  return metaSocial({
+    titulo: o.nome,
+    descricao: o.descricao || undefined,
+    caminho: `/ocasioes/${o.slug}`,
+    arte: `ocasiao/${o.slug}`,
+  })
 }
 
 export default async function Ocasiao({ params }: Props) {
