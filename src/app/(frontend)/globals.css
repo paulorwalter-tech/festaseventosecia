@@ -128,3 +128,8 @@ footer.rodape nav a, footer.rodape .link-botao { color: inherit; font-size: 1rem
 .lista-links { padding-left: 0; }
 .lista-links li { list-style: none; background: var(--claro); padding: 14px 16px; margin: 10px 0; word-break: break-all; }
 .revelacao { font-family: var(--titulo); font-size: clamp(3rem, 12vw, 4.5rem); line-height: 1.05; font-weight: 800; color: var(--vermelho); margin: 0 0 24px; }
+.calendario { padding-left: 0; }
+.calendario li { list-style: none; border-left: 4px solid var(--rosa); background: var(--claro); padding: 12px 16px; margin: 10px 0; }
+.calendario .quando { color: var(--suave); font-size: 0.95rem; }
+.calendario.destaque li { border-left-color: var(--azul); }
+.calendario li.passou { opacity: 0.55; }

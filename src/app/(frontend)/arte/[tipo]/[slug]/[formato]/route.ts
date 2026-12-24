@@ -12,6 +12,11 @@ const PAGINAS: Record<string, Arte> = {
     apoio: 'Sem papelzinho e sem pedir e-mail. Cada pessoa recebe um link secreto.',
     desenho: { nome: 'bilhete', fundo: '#2438a6' },
   },
+  calendario: {
+    titulo: 'Calendário de festas 2027',
+    apoio: 'Carnaval, Páscoa, festas juninas, Natal e Réveillon: todas as datas na sua agenda.',
+    desenho: { nome: 'rua-em-festa', fundo: '#f9be3a' },
+  },
 }
 
 async function buscar(tipo: string, slug: string): Promise<Arte | null> {
