@@ -1,7 +1,5 @@
 import Link from 'next/link'
-
-// Ocasiões que já têm desenho próprio em public/ilustracoes. As outras usam o símbolo da marca.
-const DESENHOS = ['pascoa', 'cha-revelacao', 'festa-infantil', 'missa-de-setimo-dia']
+import { desenhoDe } from '@/lib/desenhos'
 
 type Props = {
   guia: { slug?: string | null; titulo: string; resumo: string }
@@ -9,11 +7,12 @@ type Props = {
 }
 
 export function CartaoGuia({ guia, ocasiao }: Props) {
-  const desenho = DESENHOS.find((d) => d === ocasiao?.slug) ?? (ocasiao?.semAnuncios ? 'missa-de-setimo-dia' : null)
+  // Ocasião sem desenho próprio usa o símbolo da marca.
+  const desenho = desenhoDe(ocasiao)
   return (
     <Link href={`/guias/${guia.slug}`} className="guia">
       {desenho ? (
-        <img src={`/ilustracoes/${desenho}.svg`} alt="" width={320} height={200} loading="lazy" />
+        <img src={`/ilustracoes/${desenho.nome}.svg`} alt="" width={320} height={200} loading="lazy" />
       ) : (
         <span className="guia-simbolo" aria-hidden="true">
           <svg viewBox="0 0 88 100">

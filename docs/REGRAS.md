@@ -11,6 +11,16 @@ Herdadas do HUB RBM (20/12/2026) e adaptadas. Regra nova ou mudada entra aqui, c
 - Estatísticas sem cookies e sem IP; robôs e "Do Not Track" ignorados.
 - Nada de CPF, senhas ou segredos na conversa ou no repositório.
 
+- A contagem de visitas (`src/lib/visitas.ts`) guarda só somas por dia, página e origem. Os botões das redes são links
+  comuns: nada de pixel ou código da Meta e do Pinterest no site (24/12/2026).
+
+## Redes sociais (proposta aprovada pelo Paulo em 24/12/2026)
+- Proposta: https://claude.ai/artifact/WRYM7Axwrs8pCwXideC9Lo. Nada é publicado nas redes sem o ok do Paulo.
+- Todo link usado numa rede leva `?de=instagram`, `?de=facebook` ou `?de=pinterest`, e aponta para a página do
+  assunto. No perfil do Instagram: `festaseventosecia.com.br/links?de=instagram`.
+- As artes de `/arte` só usam texto público do site: nunca nomes de participantes de um sorteio.
+- Guias de luto e homenagens ficam fora de `/links`, do feed do Pinterest e das campanhas.
+
 ## Área de luto e homenagens
 - Sem anúncios programáticos e sem chamadas promocionais. Só fornecedores pertinentes, em tom sóbrio.
 

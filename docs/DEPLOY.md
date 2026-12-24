@@ -17,6 +17,9 @@ Mesmo caminho do HUB RBM (ver as armadilhas resolvidas lá em docs/DEPLOY.md do 
 6. **Domínio:** em Settings → Domains, adicionar `festaseventosecia.com.br` e `www`; no Registro.br, apontar o DNS
    conforme a Vercel indicar.
 
+7. **Pinterest (depois do site no ar):** reivindicar o site na conta comercial e ligar o feed
+   `https://festaseventosecia.com.br/feed/pinterest` em Configurações → Criar Pins em massa → Publicação automática.
+
 ## Regras técnicas
 - Esquema do banco só por migrações (`push: false`), também em desenvolvimento.
 - Mudou uma collection? `npx payload migrate:create <nome>` contra um banco local e commitar a migração.

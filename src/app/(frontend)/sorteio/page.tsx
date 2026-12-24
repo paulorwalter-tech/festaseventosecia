@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
 import { FormSorteio } from '@/components/FormSorteio'
+import { metaSocial } from '@/lib/social'
 
-export const metadata: Metadata = {
-  title: 'Sorteio de Amigo Secreto online e grátis',
-  description:
+export const metadata: Metadata = metaSocial({
+  titulo: 'Sorteio de Amigo Secreto online e grátis',
+  descricao:
     'Faça o sorteio do Amigo Secreto, Amigo Chocolate ou do amigo oculto da empresa: link secreto para cada participante e lista de desejos, sem pedir e-mail.',
-}
+  caminho: '/sorteio',
+  arte: 'pagina/sorteio',
+})
 
 type Props = { searchParams: Promise<{ tipo?: string }> }
 

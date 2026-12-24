@@ -57,7 +57,7 @@ export default async function Organizar({ params, searchParams }: Props) {
         depois é apagado sozinho.
       </p>
       <ApagarSorteio id={s.id} c={String(c)} />
-      <ShareBox titulo="Faça o sorteio do seu Amigo Secreto de graça:" url={`${SITE_URL}/sorteio`} />
+      <ShareBox titulo="Faça o sorteio do seu Amigo Secreto de graça:" caminho="/sorteio" arte="pagina/sorteio" />
     </div>
   )
 }
