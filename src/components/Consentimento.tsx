@@ -51,7 +51,7 @@ export function Consentimento({ adsenseClient }: { adsenseClient?: string }) {
       {escolha === null ? (
         <div className="cookies" role="dialog" aria-live="polite" aria-label="Aviso de cookies">
           <p>
-            Usamos cookies de parceiros de publicidade para manter o HUB Festas gratuito. Você escolhe se aceita. Veja a{' '}
+            Usamos cookies de parceiros de publicidade para manter o Festas, Eventos e Cia gratuito. Você escolhe se aceita. Veja a{' '}
             <a href="/politica-de-privacidade">política de privacidade</a>.
           </p>
           <div className="cookies-botoes">

@@ -11,7 +11,7 @@ export default async function Cidades() {
   return (
     <>
       <h1>Cidades</h1>
-      <p>O HUB Festas atende as 27 capitais, Guarulhos e Campinas.</p>
+      <p>O Festas, Eventos e Cia atende as 27 capitais, Guarulhos e Campinas.</p>
       <div className="chips">
         {cidades.docs.map((c) => (
           <Link key={c.id} href={`/cidades/${c.slug}`} className="chip">

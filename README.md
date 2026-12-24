@@ -1,4 +1,4 @@
-# HUB Festas, Eventos e Cia
+# Festas, Eventos e Cia
 
 Portal público e gratuito com tudo para festas e eventos no Brasil, do chá revelação à missa de 7º dia:
 guias, checklists, sorteio de Amigo Secreto, Minhas Datas, convites, álbuns e o guia de fornecedores por cidade.

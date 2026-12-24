@@ -10,7 +10,7 @@ export default function Privacidade() {
       <h1>Política de privacidade</h1>
       <p className="aviso">Atualizada em 20 de dezembro de 2026.</p>
       <p>
-        O HUB Festas, Eventos e Cia segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Coletamos só o
+        O Festas, Eventos e Cia segue a Lei Geral de Proteção de Dados (Lei nº 13.709/2018). Coletamos só o
         necessário, para o fim informado, e você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados.
       </p>
       <h2>O que coletamos hoje</h2>
