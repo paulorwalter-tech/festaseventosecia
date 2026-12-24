@@ -26,6 +26,7 @@ export function FormSorteio({ tipoInicial = 'amigo-secreto' }: { tipoInicial?: s
           valorMaximo: f.get('valorMaximo'),
           dataRevelacao: f.get('dataRevelacao'),
           regras: f.get('regras'),
+          restricoes: f.get('restricoes'),
           nomes,
         }),
       })
@@ -72,12 +73,16 @@ export function FormSorteio({ tipoInicial = 'amigo-secreto' }: { tipoInicial?: s
         <textarea name="nomes" required rows={8} placeholder={'Ana\nBruno\nCarla'} />
       </label>
       <label>
+        Quem não pode tirar quem (opcional): uma dupla por linha
+        <textarea name="restricoes" rows={2} placeholder={'Ana = Bruno'} />
+      </label>
+      <label>
         Combinados do grupo (opcional)
         <textarea name="regras" rows={3} maxLength={500} placeholder="Ex.: presente até R$ 50; revelação no almoço de Páscoa" />
       </label>
       <p className="aviso">
         Não pedimos e-mail nem telefone de ninguém. Você recebe um link secreto para cada participante e manda pelo
-        WhatsApp.
+        WhatsApp. O sorteio é apagado 90 dias depois da revelação, e você pode apagar antes.
       </p>
       {erro ? <p className="erro">{erro}</p> : null}
       <button className="botao" type="submit" disabled={enviando}>

@@ -1,5 +1,6 @@
 import * as migration_20261220_140055_inicial from './20261220_140055_inicial';
 import * as migration_20261221_105008_sorteios from './20261221_105008_sorteios';
+import * as migration_20261224_120000_dados_base from './20261224_120000_dados_base';
 
 export const migrations = [
   {
@@ -11,5 +12,10 @@ export const migrations = [
     up: migration_20261221_105008_sorteios.up,
     down: migration_20261221_105008_sorteios.down,
     name: '20261221_105008_sorteios'
+  },
+  {
+    up: migration_20261224_120000_dados_base.up,
+    down: migration_20261224_120000_dados_base.down,
+    name: '20261224_120000_dados_base',
   },
 ];

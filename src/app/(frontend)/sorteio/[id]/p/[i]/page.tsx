@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { FormDesejos } from '@/components/FormDesejos'
 import { ShareBox } from '@/components/ShareBox'
 import { SITE_URL, payload } from '@/lib/payload'
-import { ROTULO_TIPO, brl, papelParticipante, tokenOk } from '@/lib/sorteio'
+import { ROTULO_TIPO, apagarEm, brl, papelParticipante, tokenOk } from '@/lib/sorteio'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = { title: 'Quem você tirou', robots: { index: false, follow: false } }
@@ -19,7 +19,7 @@ export default async function Participante({ params, searchParams }: Props) {
   const p = await payload()
   const s = await p.findByID({ collection: 'sorteios', id, overrideAccess: true, depth: 0 }).catch(() => null)
   const pares = (s?.pares ?? []) as number[]
-  if (!s || !s.participantes[i] || pares[i] == null) notFound()
+  if (!s || apagarEm(s) < new Date() || !s.participantes[i] || pares[i] == null) notFound()
   const eu = s.participantes[i]
   const tirei = s.participantes[pares[i]]
   if (!eu.viu) {
