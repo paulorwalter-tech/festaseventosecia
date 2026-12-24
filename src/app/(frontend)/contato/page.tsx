@@ -5,7 +5,7 @@ const EMAIL = 'contato@festaseventosecia.com.br'
 
 export const metadata: Metadata = {
   title: 'Contato',
-  description: 'Fale com o HUB Festas: dúvidas, sugestões, correções e parcerias.',
+  description: 'Fale com o Festas, Eventos e Cia: dúvidas, sugestões, correções e parcerias.',
 }
 
 export default function Contato() {
@@ -19,7 +19,7 @@ export default function Contato() {
       <ul>
         <li>Dúvidas e sugestões de guias ou de ocasiões que ainda não estão no site</li>
         <li>Correções de informação em algum guia</li>
-        <li>Fornecedores de festas e eventos que querem aparecer no HUB</li>
+        <li>Fornecedores de festas e eventos que querem aparecer no site</li>
         <li>Parcerias e anúncios</li>
         <li>Pedidos sobre os seus dados pessoais (veja a <Link href="/politica-de-privacidade">política de privacidade</Link>)</li>
       </ul>

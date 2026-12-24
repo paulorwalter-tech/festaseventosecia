@@ -2,16 +2,16 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Sobre o HUB Festas',
-  description: 'O que é o HUB Festas, Eventos e Cia, para quem ele é feito e como se mantém gratuito.',
+  title: 'Sobre o Festas, Eventos e Cia',
+  description: 'O que é o Festas, Eventos e Cia, para quem ele é feito e como se mantém gratuito.',
 }
 
 export default function Sobre() {
   return (
     <article className="artigo">
-      <h1>Sobre o HUB Festas</h1>
+      <h1>Sobre o Festas, Eventos e Cia</h1>
       <p>
-        O HUB Festas, Eventos e Cia reúne num só lugar guias práticos, checklists e ferramentas grátis para organizar
+        O Festas, Eventos e Cia reúne num só lugar guias práticos, checklists e ferramentas grátis para organizar
         os momentos que reúnem as pessoas: do chá revelação ao aniversário, do casamento ao amigo secreto, e também as
         despedidas, como a missa de sétimo dia.
       </p>
@@ -32,9 +32,9 @@ export default function Sobre() {
           <Link href="/cidades">Páginas por cidade</Link>, com o que é preciso saber em cada lugar.
         </li>
       </ul>
-      <h2>Como o HUB se mantém</h2>
+      <h2>Como o site se mantém</h2>
       <p>
-        O conteúdo é gratuito. O HUB se mantém com anúncios e com <Link href="/links-de-parceiros">links de
+        O conteúdo é gratuito. O site se mantém com anúncios e com <Link href="/links-de-parceiros">links de
         parceiros</Link>, sempre identificados. A área de despedidas e homenagens não tem anúncios nem links de parceiros.
       </p>
       <p>

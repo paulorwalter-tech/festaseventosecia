@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
+import { CartaoGuia } from '@/components/CartaoGuia'
+import { CidadeEscolhida } from '@/components/CidadeEscolhida'
 import { FAMILIA_ROTULO, payload } from '@/lib/payload'
 
 export const revalidate = 300
@@ -21,19 +24,25 @@ export default async function Ocasiao({ params }: Props) {
   const o = await buscar((await params).slug)
   if (!o) notFound()
   const p = await payload()
-  const guias = await p.find({
-    collection: 'guias',
-    where: { and: [{ ocasiao: { equals: o.id } }, { publicado: { equals: true } }] },
-    limit: 50,
-    depth: 0,
-  })
+  const [guias, cidades] = await Promise.all([
+    p.find({
+      collection: 'guias',
+      where: { and: [{ ocasiao: { equals: o.id } }, { publicado: { equals: true } }] },
+      limit: 50,
+      depth: 0,
+    }),
+    p.find({ collection: 'cidades', limit: 100, sort: 'nome', depth: 0 }),
+  ])
   return (
-    <div className="artigo">
+    <div className={o.semAnuncios ? 'artigo homenagem' : 'artigo'}>
       <p className="migalha">
         <Link href="/">Início</Link> · {FAMILIA_ROTULO[o.familia]}
       </p>
       <h1>{o.nome}</h1>
       {o.descricao ? <p className="resumo">{o.descricao}</p> : null}
+      <Suspense>
+        <CidadeEscolhida cidades={cidades.docs.map((c) => ({ slug: c.slug, nome: c.nome }))} />
+      </Suspense>
       {['amigo-secreto', 'pascoa', 'festa-junina', 'confraternizacao-de-empresa'].includes(o.slug) ? (
         <p>
           <Link
@@ -45,12 +54,9 @@ export default async function Ocasiao({ params }: Props) {
         </p>
       ) : null}
       {guias.docs.length ? (
-        <div className="grade">
+        <div className="guias">
           {guias.docs.map((g) => (
-            <Link key={g.id} href={`/guias/${g.slug}`} className="cartao">
-              <h3>{g.titulo}</h3>
-              <p>{g.resumo}</p>
-            </Link>
+            <CartaoGuia key={g.id} guia={g} ocasiao={o} />
           ))}
         </div>
       ) : (

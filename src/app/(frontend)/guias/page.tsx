@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { CartaoGuia } from '@/components/CartaoGuia'
 import { payload } from '@/lib/payload'
 
 export const revalidate = 300
@@ -7,17 +7,14 @@ export const metadata: Metadata = { title: 'Guias e checklists', description: 'G
 
 export default async function Guias() {
   const p = await payload()
-  const guias = await p.find({ collection: 'guias', where: { publicado: { equals: true } }, limit: 200, sort: '-dataPublicacao', depth: 0 })
+  const guias = await p.find({ collection: 'guias', where: { publicado: { equals: true } }, limit: 200, sort: '-dataPublicacao', depth: 1 })
   return (
     <>
       <h1>Guias e checklists</h1>
       {guias.docs.length ? (
-        <div className="grade">
+        <div className="guias">
           {guias.docs.map((g) => (
-            <Link key={g.id} href={`/guias/${g.slug}`} className="cartao">
-              <h3>{g.titulo}</h3>
-              <p>{g.resumo}</p>
-            </Link>
+            <CartaoGuia key={g.id} guia={g} ocasiao={typeof g.ocasiao === 'object' ? g.ocasiao : null} />
           ))}
         </div>
       ) : (

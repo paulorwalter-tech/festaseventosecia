@@ -30,27 +30,37 @@ export default async function Guia({ params }: Props) {
   if (!g) notFound()
   const ocasiao = typeof g.ocasiao === 'object' ? g.ocasiao : null
   // Área de luto: sem links de parceiros (docs/REGRAS.md).
-  const mostrarParceiros = Boolean(g.linksParceiros?.length) && !ocasiao?.semAnuncios
+  const luto = Boolean(ocasiao?.semAnuncios)
+  const mostrarParceiros = Boolean(g.linksParceiros?.length) && !luto
   return (
-    <article className="artigo">
-      <p className="migalha">
-        <Link href="/guias">Guias</Link>
-        {ocasiao ? (
-          <>
-            {' · '}
-            <Link href={`/ocasioes/${ocasiao.slug}`}>{ocasiao.nome}</Link>
-          </>
-        ) : null}
-      </p>
-      <h1>{g.titulo}</h1>
-      <p className="resumo">{g.resumo}</p>
+    <article className={luto ? 'artigo homenagem' : 'artigo'}>
+      <div className="abertura">
+        <div>
+          <p className="migalha">
+            <Link href="/guias">Guias</Link>
+            {ocasiao ? (
+              <>
+                {' · '}
+                <Link href={`/ocasioes/${ocasiao.slug}`}>{ocasiao.nome}</Link>
+              </>
+            ) : null}
+          </p>
+          <h1>{g.titulo}</h1>
+          <p className="resumo">{g.resumo}</p>
+        </div>
+        {luto ? <img src="/ilustracoes/vela.svg" alt="" width={240} height={150} /> : null}
+      </div>
       <RichText data={g.conteudo} />
       {g.checklist?.length ? (
         <section className="checklist">
           <h2>Checklist</h2>
           <ul>
             {g.checklist.map((c) => (
-              <li key={c.id}>{c.item}</li>
+              <li key={c.id}>
+                <label>
+                  <input type="checkbox" /> {c.item}
+                </label>
+              </li>
             ))}
           </ul>
         </section>
@@ -68,7 +78,7 @@ export default async function Guia({ params }: Props) {
             ))}
           </ul>
           <p className="aviso">
-            Links de parceiros: se você comprar por eles, o HUB pode receber uma comissão, sem custo a mais para você.{' '}
+            Links de parceiros: se você comprar por eles, o site pode receber uma comissão, sem custo a mais para você.{' '}
             <Link href="/links-de-parceiros">Saiba mais</Link>.
           </p>
         </section>
@@ -83,7 +93,7 @@ export default async function Guia({ params }: Props) {
           </ul>
         </section>
       ) : null}
-      <ShareBox titulo={g.titulo} url={`${SITE_URL}/guias/${g.slug}`} />
+      <ShareBox titulo={g.titulo} url={`${SITE_URL}/guias/${g.slug}`} sobrio={luto} />
     </article>
   )
 }
