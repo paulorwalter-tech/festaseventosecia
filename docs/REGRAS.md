@@ -14,6 +14,13 @@ Herdadas do HUB RBM (20/12/2026) e adaptadas. Regra nova ou mudada entra aqui, c
 ## Área de luto e homenagens
 - Sem anúncios programáticos e sem chamadas promocionais. Só fornecedores pertinentes, em tom sóbrio.
 
+## Marca e visual (aprovados pelo Paulo em 24/12/2026)
+- Nome: "Festas, Eventos e Cia", sem "HUB" na frente. Símbolo: um F de três bandeirinhas. Arquivos em `public/marca`,
+  componente `src/components/Marca.tsx`.
+- Desenho de referência: https://claude.ai/artifact/JQv6CbL2FNeaZbtFh2enxo. Cores e letras (Gabarito e Figtree) ficam em
+  `src/app/(frontend)/globals.css`.
+- Área de luto e homenagens: marca em cinza, sem as cores de festa (classe `homenagem` na página).
+
 ## Texto e apresentação
 - Português do Brasil, linguagem simples, vírgula decimal.
 - Todo link externo abre em nova aba (target="_blank" rel="noopener noreferrer"); links de afiliado levam

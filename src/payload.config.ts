@@ -48,7 +48,7 @@ export default buildConfig({
   csrf: ownOrigins,
   admin: {
     user: Users.slug,
-    meta: { titleSuffix: ' · HUB Festas' },
+    meta: { titleSuffix: ' · Festas, Eventos e Cia' },
     importMap: { baseDir: path.resolve(dirname) },
   },
   collections: [Guias, Ocasioes, Cidades, Sorteios, Media, Users],

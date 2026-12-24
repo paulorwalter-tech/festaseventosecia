@@ -7,8 +7,8 @@ export default function LinksDeParceiros() {
     <article className="artigo">
       <h1>Links de parceiros</h1>
       <p>
-        O HUB Festas é gratuito. Para se manter, alguns guias trazem links de lojas, hospedagens e serviços parceiros.
-        Se você comprar ou reservar por esses links, o HUB pode receber uma comissão, sem nenhum custo a mais para você.
+        O Festas, Eventos e Cia é gratuito. Para se manter, alguns guias trazem links de lojas, hospedagens e serviços parceiros.
+        Se você comprar ou reservar por esses links, o site pode receber uma comissão, sem nenhum custo a mais para você.
       </p>
       <p>
         Os links aparecem sempre identificados como de parceiros. As recomendações dos guias não dependem de comissão, e
