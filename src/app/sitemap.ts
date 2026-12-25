@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/guias` },
     { url: `${SITE_URL}/cidades` },
     { url: `${SITE_URL}/sorteio` },
+    { url: `${SITE_URL}/calendario` },
     { url: `${SITE_URL}/sobre` },
     { url: `${SITE_URL}/contato` },
     ...ocasioes.docs.map((o) => ({ url: `${SITE_URL}/ocasioes/${o.slug}` })),
