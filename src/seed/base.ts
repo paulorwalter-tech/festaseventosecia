@@ -42,6 +42,7 @@ const ocasioes: [string, Familia, string][] = [
   ['Carnaval', 'celebracoes', 'Festas e blocos, fantasias e roteiros.'],
   ['Páscoa', 'celebracoes', 'Amigo Chocolate, almoço e caça aos ovos.'],
   ['Festa junina', 'celebracoes', 'Arraiá em casa, na escola ou na empresa.'],
+  ['Dia das Mães', 'celebracoes', 'Almoço em família, homenagem e presentes para o segundo domingo de maio.'],
   ['Halloween', 'celebracoes', 'Fantasias, decoração e festa temática.'],
   ['Confraternização de empresa', 'celebracoes', 'Festa de fim de ano, integração e sorteio para a equipe.'],
   ['Velório e sepultamento', 'despedidas', 'O que fazer nas primeiras horas, com calma e informação prática.'],
@@ -69,7 +70,7 @@ export async function semear(payload: Payload, req?: Partial<PayloadRequest>) {
     })
     novos++
   }
-  // Os 4 primeiros guias foram aprovados pelo Paulo (24/12/2026). Não sobrescreve guia já existente.
+  // Guias aprovados pelo Paulo (24 e 25/12/2026). Não sobrescreve guia já existente.
   for (const g of guias) {
     const ja = await payload.find({ collection: 'guias', where: { slug: { equals: g.slug } }, limit: 1, req })
     if (ja.totalDocs) continue
@@ -85,7 +86,7 @@ export async function semear(payload: Payload, req?: Partial<PayloadRequest>) {
         conteudo: paraLexical(g.conteudo) as never,
         checklist: g.checklist.map((item) => ({ item })),
         publicado: true,
-        dataPublicacao: '2026-12-24T12:00:00.000Z',
+        dataPublicacao: `${g.publicadoEm ?? '2026-12-24'}T12:00:00.000Z`,
       },
       req,
     })

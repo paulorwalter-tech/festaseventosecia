@@ -1,4 +1,4 @@
-// Os 4 primeiros guias (documento "Primeiros guias", 20/12/2026), aprovados pelo Paulo em 24/12/2026.
+// Os 4 primeiros guias (documento "Primeiros guias", 20/12/2026), aprovados pelo Paulo em 24/12/2026, e o lote 2, aprovado em 25/12/2026.
 // Entram publicados. Guias novos entram como rascunho até a aprovação dele (docs/REGRAS.md).
 export type GuiaBase = {
   titulo: string
@@ -7,6 +7,7 @@ export type GuiaBase = {
   resumo: string
   conteudo: string
   checklist: string[]
+  publicadoEm?: string // AAAA-MM-DD da aprovação do Paulo
 }
 
 export const guias: GuiaBase[] = [
@@ -140,6 +141,133 @@ Evite fogos, sinalizadores, fumaça colorida em lugares fechados ou perto de veg
       'Comidas e bebidas',
       'Brincadeira de palpites para os convidados',
       'Responsável por filmar o momento',
+    ],
+  },
+  // Lote 2, aprovado pelo Paulo em 25/12/2026 (documento "Próximos guias").
+  {
+    titulo: 'Carnaval em casa: como fazer uma festa animada e segura',
+    slug: 'carnaval-em-casa-festa-animada-e-segura',
+    ocasiao: 'carnaval',
+    resumo:
+      'Ideias de decoração, fantasias, cardápio e playlist para curtir o Carnaval em casa, com um checklist simples. Em 2027, o Carnaval vai de 6 a 9 de fevereiro.',
+    conteudo: `
+Nem todo mundo quer enfrentar o bloco na rua. Uma festa de Carnaval em casa reúne amigos e família com conforto, e dá para fazer gastando pouco.
+### Decoração
+- Serpentina, confete e máscaras penduradas na parede já criam o clima.
+- Escolha duas ou três cores e repita nos balões, guardanapos e copos.
+- Monte um cantinho de fotos com plumas, óculos e chapéus para os convidados.
+### Fantasias
+- Proponha um tema simples, como "anos 80", "super-heróis" ou "cores", para ninguém ficar de fora.
+- Deixe uma caixa de acessórios na entrada para quem chegar sem fantasia.
+- Faça um concurso no fim da festa, com votação dos convidados.
+### Cardápio e bebidas
+- Petiscos que se comem com a mão: espetinhos, pastéis, mini-sanduíches e frutas.
+- Muita água e sucos, porque calor e festa pedem hidratação.
+- Ofereça opções sem álcool e combine antes quem vai dirigir.
+### Música
+- Marchinhas, axé, frevo e samba-enredo dão o tom. Monte a playlist com antecedência.
+- Combine com os vizinhos o horário e o volume, e respeite a lei do silêncio da sua cidade.
+`,
+    publicadoEm: '2026-12-25',
+    checklist: [
+      'Lista de convidados e horário combinados',
+      'Tema de fantasia definido',
+      'Decoração e cantinho de fotos',
+      'Petiscos, água e bebidas sem álcool',
+      'Playlist pronta',
+      'Vizinhos avisados',
+      'Quem dirige combinado',
+    ],
+  },
+  {
+    titulo: 'Amigo Secreto: regras, sorteio e ideias de presente',
+    slug: 'amigo-secreto-regras-sorteio-ideias-de-presente',
+    ocasiao: 'amigo-secreto',
+    resumo:
+      'Tudo para organizar o Amigo Secreto (ou Amigo Oculto) da família, da turma ou da empresa: como combinar as regras, fazer o sorteio online e escolher o presente.',
+    conteudo: `
+O Amigo Secreto é a brincadeira de fim de ano mais popular do Brasil. Cada pessoa tira um nome em segredo, compra um presente e, no dia da revelação, descreve seu amigo antes de entregar.
+### Combine as regras
+- **Valor:** o grupo define o valor mínimo e o máximo.
+- **Data e local da revelação:** marque com antecedência.
+- **Lista de desejos:** peça que cada um diga três ideias de presente dentro da faixa de valor.
+- **Quem não pode tirar quem:** casais e irmãos costumam preferir não se tirar.
+### Faça o sorteio online
+O sorteio online evita que alguém tire o próprio nome e inclui quem está longe. Cada pessoa recebe o resultado em um link só dela, pelo WhatsApp, e pode deixar a lista de desejos.
+### Variações
+- **Amigo da onça:** presentes engraçados, dentro de um valor baixo.
+- **Amigo chocolate:** na Páscoa, o presente é chocolate.
+- **Amigo oculto semanal:** pequenos mimos por algumas semanas e o presente principal na revelação.
+### Na empresa
+Valor baixo, participação opcional e revelação no horário de trabalho funcionam melhor. Evite presentes de cunho pessoal demais.
+`,
+    publicadoEm: '2026-12-25',
+    checklist: [
+      'Participantes confirmados',
+      'Valor mínimo e máximo combinados',
+      'Data e local da revelação',
+      'Restrições de quem não pode tirar quem',
+      'Sorteio feito e links enviados',
+      'Listas de desejos preenchidas',
+    ],
+  },
+  {
+    titulo: 'Dia das Mães: almoço em família sem estresse',
+    slug: 'dia-das-maes-almoco-em-familia',
+    ocasiao: 'dia-das-maes',
+    resumo:
+      'Como organizar o almoço do Dia das Mães em casa ou num restaurante, dividir as tarefas e preparar uma homenagem simples. Em 2027, a data cai em 9 de maio.',
+    conteudo: `
+O Dia das Mães é comemorado no segundo domingo de maio e costuma reunir a família inteira. Planejar com alguns dias de antecedência garante que a homenageada aproveite, em vez de trabalhar.
+### Em casa ou no restaurante?
+- **Restaurante:** reserve com pelo menos duas semanas de antecedência, porque é um dos dias mais movimentados do ano.
+- **Em casa:** divida o cardápio entre os filhos e parentes, cada um leva um prato.
+### Cardápio
+- Pense no prato preferido da mãe ou da avó e monte o resto em volta dele.
+- Deixe uma sobremesa especial, que pode ser encomendada.
+### Homenagem
+- Um cartão escrito à mão, um álbum de fotos ou um vídeo com recados da família emocionam mais que um presente caro.
+- Lembre também de quem é como mãe: avós, madrinhas, tias e quem cuida.
+`,
+    publicadoEm: '2026-12-25',
+    checklist: [
+      'Local definido (casa ou restaurante)',
+      'Reserva feita ou pratos divididos',
+      'Sobremesa encomendada',
+      'Homenagem preparada',
+      'Presente comprado',
+    ],
+  },
+  {
+    titulo: 'Festa junina em casa: arraiá completo',
+    slug: 'festa-junina-em-casa-arraia-completo',
+    ocasiao: 'festa-junina',
+    resumo:
+      'Decoração, comidas típicas, brincadeiras e o passo a passo para fazer um arraiá em casa, no condomínio ou na escola. Em 2027: Santo Antônio 13/06, São João 24/06, São Pedro 29/06.',
+    conteudo: `
+A festa junina é uma das tradições mais queridas do Brasil, e cabe no quintal, no salão do prédio ou na garagem.
+### Decoração
+- Bandeirinhas coloridas, balões de papel e chita nas mesas.
+- Uma fogueira cenográfica de papel crepom ou luzes de LED, mais segura que a de verdade.
+### Comidas típicas
+- Pipoca, milho cozido, pamonha, curau, canjica, pé de moleque, paçoca e bolo de milho.
+- Quentão e vinho quente para os adultos, e chocolate quente ou suco para as crianças.
+- Peça que cada convidado leve uma comida típica.
+### Brincadeiras
+- Pescaria, boca do palhaço, argolas e correio elegante.
+- Quadrilha com um puxador animado, que pode ser alguém da família.
+- Amigo Secreto junino, com presentes pequenos.
+### Segurança
+Evite fogueira de verdade em áreas pequenas, fogos e balões que sobem: soltar balão é proibido por lei e causa incêndios.
+`,
+    publicadoEm: '2026-12-25',
+    checklist: [
+      'Data, local e convidados',
+      'Bandeirinhas e decoração',
+      'Comidas típicas divididas',
+      'Bebidas para adultos e crianças',
+      'Brincadeiras e prendas',
+      'Música para a quadrilha',
     ],
   },
 ]
